@@ -5,14 +5,14 @@ from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
 # 반드시 본인 허깅페이스 모델 주소로 변경하세요 (토큰 입력 불필요)
 MODEL_NAME = "jungbin12/my-nllb-translator"
-
+BASE_MODEL = "facebook/nllb-200-distilled-600M"
 st.set_page_config(page_title="나만의 AI 번역기", page_icon="🌐", layout="centered")
 torch.set_num_threads(2)
 
 @st.cache_resource(show_spinner="AI 번역 엔진을 불러오는 중입니다 (첫 접속 시 1~2분 소요)...")
 def load_engine():
-    tok_ko = AutoTokenizer.from_pretrained(MODEL_NAME, src_lang="kor_Hang")
-    tok_en = AutoTokenizer.from_pretrained(MODEL_NAME, src_lang="eng_Latn")
+    tok_ko = AutoTokenizer.from_pretrained(BASE_MODEL, src_lang="kor_Hang")
+    tok_en = AutoTokenizer.from_pretrained(BASE_MODEL, src_lang="eng_Latn")
     model = AutoModelForSeq2SeqLM.from_pretrained(
         MODEL_NAME,
         low_cpu_mem_usage=True,
